@@ -20,6 +20,8 @@
 | نوع الرد | `Simple (Default)` |
 | الوصف | Triggers when a new WhatsApp message is received on your Whats360 device. |
 | رابط التوثيق على التريجر | <https://github.com/whats360-api/whats360-webhooks> |
+| الحالة | `Live` |
+| Important Help Text | The webhook URL is unique to this workflow. If you change it in Whats360, this trigger stops receiving events. Whats360 sends these fields: phone, sender_name, message, message_id, chat_jid, timestamp, media_url, instance_id. |
 
 ## خطوات الإعداد اللي المستخدم بيشوفها
 
