@@ -9,14 +9,17 @@
 
 ## الأكشن بيعمل إيه
 
-بيبعت رسالة نصية واحدة من جهاز Whats360.
+بيبعت رسالة واتساب نصية واحدة من جهاز Whats360 لشات واحد.
 
 | الإعداد | القيمة |
 | --- | --- |
 | حدث الأكشن | Send WhatsApp Message |
 | الطريقة | `GET` |
 | الـendpoint | `https://whats360.live/api/v1/send-text` |
-| نوع الرد | `Simple` |
+| نوع الرد | `Simple (Default)` |
+| الحالة | `Live` |
+| رابط التوثيق | <https://github.com/whats360-api/whats360-api-docs> |
+| Important Help Text | Sends one message per run, to one recipient. Use Whats360 campaigns for bulk sending. The recipient accepts a phone number with country code or a full WhatsApp JID |
 
 الـendpoint وبارامتراته مأخوذة من مرجع Whats360 API
 (<https://github.com/whats360-api/whats360-api-docs>، ملف `api-reference.md`)، مش مخترعة.
