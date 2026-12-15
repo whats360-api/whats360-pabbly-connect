@@ -9,14 +9,17 @@ with the app builder, the app builder is right.
 
 ## What the action does
 
-Sends one text message from a Whats360 device.
+Sends one WhatsApp text message from a Whats360 device to one chat.
 
 | Setting | Value |
 | --- | --- |
 | Action event | Send WhatsApp Message |
 | Method | `GET` |
 | Endpoint | `https://whats360.live/api/v1/send-text` |
-| Response type | `Simple` |
+| Response type | `Simple (Default)` |
+| Status | `Live` |
+| Documentation link | <https://github.com/whats360-api/whats360-api-docs> |
+| Important Help Text | Sends one message per run, to one recipient. Use Whats360 campaigns for bulk sending. The recipient accepts a phone number with country code or a full WhatsApp JID |
 
 The endpoint and its parameters come from the Whats360 API reference
 (<https://github.com/whats360-api/whats360-api-docs>, `api-reference.md`), not from guesswork.
