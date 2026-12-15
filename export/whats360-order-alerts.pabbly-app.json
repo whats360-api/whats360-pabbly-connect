@@ -1,0 +1,151 @@
+{
+  "export": {
+    "kind": "pabbly-connect-app-definition",
+    "schema_version": "1.0",
+    "exported_at": "2026-12-15",
+    "source_entity": "The live Whats360 Order Alerts app on Pabbly Connect",
+    "source_app_page": "https://connect.pabbly.com/v2/dev/apps/<PABBLY_APP_ID>_pc",
+    "sanitized": true,
+    "sanitization_note": "Every instance value is replaced by a placeholder in angle brackets. No token, password, API key, phone number, device id, message id, chat id, account email or Pabbly app id is present in this file. See SANITIZATION.md for the checks that were run before it was committed.",
+    "placeholders": [
+      "<PABBLY_APP_ID>",
+      "<PABBLY_SHARE_LINK>",
+      "<WHATS360_API_TOKEN>",
+      "<PHONE_NUMBER>",
+      "<WHATSAPP_JID>",
+      "<DEVICE_INSTANCE_ID>",
+      "<MESSAGE_ID>",
+      "<MESSAGE_TEXT>",
+      "<SENDER_NAME>",
+      "<CHAT_JID>",
+      "<TIMESTAMP>",
+      "<MEDIA_URL>",
+      "<PABBLY_WEBHOOK_URL>"
+    ]
+  },
+  "app": {
+    "name": "Whats360 Order Alerts",
+    "app_id": "<PABBLY_APP_ID>",
+    "status": "live",
+    "visibility": "private",
+    "marketplace_listing": false,
+    "review_submission": "in_progress",
+    "app_type": "3rd Party App",
+    "category": ["Communication"],
+    "sub_category": ["Notifications"],
+    "logo": {
+      "format": "svg",
+      "max_bytes": 25600,
+      "source": "uploaded in the Pabbly app builder"
+    },
+    "description": "Whats360 Order Alerts connects your Whats360 WhatsApp account to Pabbly Connect. Send WhatsApp order alerts and notifications from your own Whats360 device, and start automations when a new WhatsApp message arrives on your Whats360 number.",
+    "auth": {
+      "type": "Parameters",
+      "parameters": [
+        {
+          "key": "token",
+          "label": "Token",
+          "value": "<WHATS360_API_TOKEN>",
+          "required": true,
+          "hidden": false,
+          "help_text": "Enter your Whats360 API token. Open your Whats360 dashboard, go to Developers (API) and copy the token.",
+          "stored_by": "pabbly-connection"
+        }
+      ]
+    },
+    "trigger": {
+      "name": "New Incoming Message",
+      "type": "Webhooks Setup by Instructions (Highly Recommended)",
+      "response_type": "Simple (Default)",
+      "description": "Triggers when a new WhatsApp message is received on your Whats360 device.",
+      "documentation_url": "https://github.com/whats360-api/whats360-webhooks",
+      "webhook_url": "<PABBLY_WEBHOOK_URL>",
+      "setup_instructions": [
+        "Open your Whats360 dashboard and go to Webhooks.",
+        "Create an outgoing webhook, or edit an existing one, and select the Incoming message event.",
+        "Copy the Pabbly Connect webhook URL shown above and paste it into the webhook URL field in Whats360.",
+        "Save the webhook. Whats360 now sends every new incoming message to this workflow."
+      ],
+      "payload_fields": [
+        "phone",
+        "sender_name",
+        "message",
+        "message_id",
+        "chat_jid",
+        "timestamp",
+        "media_url",
+        "instance_id"
+      ],
+      "sample_payload": {
+        "phone": "<PHONE_NUMBER>",
+        "sender_name": "<SENDER_NAME>",
+        "message": "<MESSAGE_TEXT>",
+        "message_id": "<MESSAGE_ID>",
+        "chat_jid": "<CHAT_JID>",
+        "timestamp": "<TIMESTAMP>",
+        "media_url": "<MEDIA_URL>",
+        "instance_id": "<DEVICE_INSTANCE_ID>"
+      }
+    },
+    "action": {
+      "name": "Send WhatsApp Message",
+      "method": "GET",
+      "endpoint": "https://whats360.live/api/v1/send-text",
+      "response_type": "Simple",
+      "parameters": [
+        {
+          "key": "instance_id",
+          "label": "Device ID",
+          "required": true,
+          "help_text": "The Whats360 device that sends the message.",
+          "sample_value": "<DEVICE_INSTANCE_ID>"
+        },
+        {
+          "key": "jid",
+          "label": "Recipient (Phone Number or WhatsApp JID)",
+          "required": true,
+          "help_text": "Accepts a phone number or a WhatsApp JID.",
+          "sample_value": "<WHATSAPP_JID>"
+        },
+        {
+          "key": "msg",
+          "label": "Message",
+          "required": true,
+          "help_text": "The message text. Example mapping: Order {{order_number}} is confirmed.",
+          "sample_value": "<MESSAGE_TEXT>"
+        }
+      ],
+      "auth_injection": "token added by Pabbly from the connection; not a visible action parameter",
+      "endpoint_source": "https://github.com/whats360-api/whats360-api-docs (api-reference.md)"
+    },
+    "links": {
+      "app_page_template": "https://connect.pabbly.com/v2/dev/apps/<PABBLY_APP_ID>_pc",
+      "share_link": "<PABBLY_SHARE_LINK>",
+      "repository": "https://github.com/whats360-api/whats360-pabbly-connect",
+      "api_reference": "https://github.com/whats360-api/whats360-api-docs",
+      "webhook_reference": "https://github.com/whats360-api/whats360-webhooks",
+      "docs": {
+        "en": [
+          "docs/en/trigger-new-incoming-message.md",
+          "docs/en/action-send-whatsapp-message.md",
+          "docs/en/authentication-connection.md"
+        ],
+        "ar": [
+          "docs/ar/trigger-new-incoming-message.md",
+          "docs/ar/action-send-whatsapp-message.md",
+          "docs/ar/authentication-connection.md"
+        ]
+      }
+    },
+    "secrets": {
+      "in_export": false,
+      "locations": [
+        "Pabbly connection settings on the workflow (Whats360 API token)",
+        "Vault entry \"Whats360 API token (whats360user)\"",
+        "Vault entry \"Pabbly Connect - Whats360\" (the account login; its label in the Vault carries the account email)",
+        "Vault entry \"Whats360 - حساب مراجعة Pabbly\"",
+        "Deployment log (private File) holds the private share link"
+      ]
+    }
+  }
+}
