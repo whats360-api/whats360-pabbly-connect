@@ -1,90 +1,76 @@
 # Whats360 Order Alerts — Pabbly Connect app
 
-A Pabbly Connect app that sends WhatsApp messages from a Whats360 device, and starts a
-workflow whenever a new WhatsApp message arrives on that device.
+A Pabbly Connect app that sends WhatsApp messages from a Whats360 device, and starts a workflow
+whenever a new WhatsApp message arrives on that device.
 
-- App page (Pabbly developer portal): https://connect.pabbly.com/v2/dev/apps/IjU3NjUwNTZiMDYzNjA0MzM1MjZlIg_3D_3D_pc
-- Pabbly account: `info@whats360.live`
-- Status: **Live**. The trigger and the action are Live in the app builder. The app is not
-  listed in the Pabbly marketplace yet; submission for public review is in progress.
-- Whats360 API docs: https://github.com/whats360-api/whats360-api-docs
+- Live app on Pabbly Connect: <https://connect.pabbly.com/v2/dev/apps/IjU3NjUwNTZiMDYzNjA0MzM1MjZlIg_3D_3D_pc>
+- Status: **Live**. The trigger and the action are Live in the app builder. The app is not listed in
+  the Pabbly marketplace yet; submission for public review is in progress.
+- Whats360 API reference: <https://github.com/whats360-api/whats360-api-docs>
+- Whats360 webhooks reference: <https://github.com/whats360-api/whats360-webhooks>
 
-## Authentication
+Everything in this repository describes that one live app. There is no second copy of it and no
+separate version: if a page here and the app builder disagree, the app builder is right.
 
-The app authenticates with **Parameters**: one parameter, `token`.
+## Read in this order
 
-| Parameter | Label | Rules | Description shown in Pabbly |
-| --- | --- | --- | --- |
-| `token` | Token | Required, visible (not hidden) | Enter your Whats360 API token. Open your Whats360 dashboard, go to Developers (API) and copy the token. |
+1. **The app definition** — [`app-manifest.json`](app-manifest.json). Name, category, authentication,
+   the trigger, the action, its parameters, the page links and where each secret lives. This is the
+   file everything else follows.
+2. **One page per screen**, in English and Arabic:
+   - Trigger, New Incoming Message — [English](docs/en/trigger-new-incoming-message.md) · [العربية](docs/ar/trigger-new-incoming-message.md)
+   - Action, Send WhatsApp Message — [English](docs/en/action-send-whatsapp-message.md) · [العربية](docs/ar/action-send-whatsapp-message.md)
+   - Authentication and connection — [English](docs/en/authentication-connection.md) · [العربية](docs/ar/authentication-connection.md)
+3. **The exported app definition** — [`export/whats360-order-alerts.pabbly-app.json`](export/whats360-order-alerts.pabbly-app.json),
+   a machine-readable copy of the same definition with every instance value replaced by a
+   placeholder. What was checked before it was committed is in
+   [`export/SANITIZATION.md`](export/SANITIZATION.md).
 
-Pabbly stores the token on the connection and sends it with every action request. The token
-is never part of this repository.
+The Arabic summary of the integration is still in [`docs/README.ar.md`](docs/README.ar.md).
 
-## Trigger: New Incoming Message
+## What the app does
 
-Starts the workflow when a WhatsApp message arrives on a Whats360 device.
+**Trigger: New Incoming Message.** Type `Webhooks Setup by Instructions (Highly Recommended)`,
+response `Simple (Default)`. The user points a Whats360 outgoing webhook at the Pabbly URL and the
+workflow starts on every incoming message. Full page:
+[English](docs/en/trigger-new-incoming-message.md) · [العربية](docs/ar/trigger-new-incoming-message.md).
 
-- Type: `Webhooks Setup by Instructions (Highly Recommended)`
-- Response type: `Simple (Default)`
-- Description: "Triggers when a new WhatsApp message is received on your Whats360 device."
-- Documentation link set on the trigger: https://github.com/whats360-api/whats360-webhooks
+**Action: Send WhatsApp Message.** `GET https://whats360.live/api/v1/send-text`, response `Simple`.
+Parameters: `instance_id` (Device ID), `jid` (recipient number or WhatsApp JID), `msg` (message
+text). The token is added by Pabbly from the connection. Full page:
+[English](docs/en/action-send-whatsapp-message.md) · [العربية](docs/ar/action-send-whatsapp-message.md).
 
-Setup instructions shown to the user, exactly as configured:
-
-1. Open your Whats360 dashboard and go to Webhooks.
-2. Create an outgoing webhook, or edit an existing one, and select the Incoming message event.
-3. Copy the Pabbly Connect webhook URL shown above and paste it into the webhook URL field in Whats360.
-4. Save the webhook. Whats360 now sends every new incoming message to this workflow.
-
-Fields Whats360 sends to the webhook (named in the trigger help text):
-
-`phone` · `sender_name` · `message` · `message_id` · `chat_jid` · `timestamp` · `media_url` · `instance_id`
-
-![Trigger page: New Incoming Message](docs/images/trigger-new-incoming-message.png)
-
-## Action: Send WhatsApp Message
-
-Sends a text message from a Whats360 device.
-
-- Method: `GET`
-- Endpoint: `https://whats360.live/api/v1/send-text`
-- Response type: `Simple`
-- The `token` is added by Pabbly from the connection; it is not a visible action parameter.
-
-| Parameter | Label | Rules | Notes |
-| --- | --- | --- | --- |
-| `instance_id` | Device ID | Required | The Whats360 device that sends the message. |
-| `jid` | Recipient (Phone Number or WhatsApp JID) | Required | Accepts `201030741766` or `201030741766@s.whatsapp.net`. |
-| `msg` | Message | Required | The message text. Example mapping: `Order {{order_number}} is confirmed.` |
-
-The endpoint and its parameters come from the Whats360 API reference
-(`whats360-api-docs`, `api-reference.md`), not from guesswork.
-
-![Action page: Send WhatsApp Message](docs/images/action-send-whatsapp-message.png)
+**Authentication.** Type `Parameters`, one parameter `token`, required and visible, with help text
+that points the user to Developers (API) in the Whats360 dashboard. Pabbly stores the token on the
+connection and sends it with every action request. Full page:
+[English](docs/en/authentication-connection.md) · [العربية](docs/ar/authentication-connection.md).
 
 ## Status and tests
 
-- The trigger and the action are **Live**. The app itself is not listed in the marketplace
-  yet; submission for public review is in progress, together with the permanent test account
-  Pabbly requires for that review.
-- **Action test, passed.** The action sent two messages to `+201030741766`, the Whats360
-  business number, with the text: "Test from Pabbly - Whats360 Order Alerts app. Order
-  TEST-1042 confirmed."
-- **Trigger test, passed.** The trigger received a payload shaped as Whats360 webhook data
-  and ran the workflow with status Success on 15 December 2026 at 11:43:49, which then sent
-  the message "End-to-end test: Pabbly trigger to Whats360 action." through the action.
+- The trigger and the action are **Live**. The app itself is not listed in the marketplace yet;
+  submission for public review is in progress, together with the permanent test account Pabbly
+  requires for that review.
+- **Action test, passed.** The action sent two messages to the Whats360 business number, with the
+  text: "Test from Pabbly - Whats360 Order Alerts app. Order TEST-1042 confirmed."
+- **Trigger test, passed.** The trigger received a payload shaped as Whats360 webhook data and ran
+  the workflow with status Success on 15 December 2026 at 11:43:49, which then sent the message
+  "End-to-end test: Pabbly trigger to Whats360 action." through the action.
 - Both tests ran on the Whats360 business number only. No other recipient was messaged.
 
 ## Repository layout
 
+- `app-manifest.json` — the app definition. Start here.
+- `docs/en/`, `docs/ar/` — one page per screen, in English and Arabic.
+- `export/` — the sanitized app definition export and the record of what was checked.
 - `docs/README.ar.md` — Arabic summary of the integration.
-- `docs/images/` — screenshots of the trigger page and the action page in the Pabbly app builder.
+- `docs/images/` — screenshots of the trigger page and the action page in the app builder.
 - `LICENSE` — MIT.
 
 ## Security
 
-No tokens, passwords or other credentials belong in this repository. Keep the Whats360 API
-token in Pabbly's connection settings, and treat any leaked token as compromised and rotate it.
+No tokens, passwords, phone numbers or connection ids belong in this repository. The Whats360 API
+token lives in Pabbly's connection settings and in the Vault, never here. Treat any leaked token as
+compromised and rotate it.
 
 ## License
 
