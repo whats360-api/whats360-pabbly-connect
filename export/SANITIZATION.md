@@ -14,7 +14,7 @@ the file's own `export.placeholders` array. Nothing in the file was taken from a
 
 ## How it was checked
 
-1. **Read line by line.** All 151 lines were read in full before the commit: the export header, the
+1. **Read line by line.** All 165 lines were read in full before the commit: the export header, the
    placeholder list, the app block, authentication, trigger with its setup instructions and payload
    fields, the action with its three parameters, the links block, and the secrets block. Every
    value that could identify the instance is a `<PLACEHOLDER>`; the remaining strings are the app's
@@ -29,13 +29,13 @@ the file's own `export.placeholders` array. Nothing in the file was taken from a
 | WhatsApp JIDs containing digits | 0 |
 | Email addresses | 0 |
 | Pabbly app id fragments (`IjU3NjUwNTZi...`) | 0 |
-| Share-link fragments (`WxNQYlEG...`) | 0 |
+| Share-link fragments (`WxNQYlEG...`, `D0cENgVS...`) | 0 |
 | JWT-like tokens (`eyJ...`) | 0 |
 | Hex strings of 32 or more characters | 0 |
 | Key/value pairs where `token`, `password`, `api_key` or `secret` holds a real value | 0 |
 
-3. **JSON validity.** The file parses as JSON: 151 lines, 5,807 bytes.
-4. **Placeholder coverage.** Twelve placeholder names appear in the file and each one is listed in
+3. **JSON validity.** The file parses as JSON: 165 lines, 6,985 bytes.
+4. **Placeholder coverage.** Thirteen placeholder names appear in the file and each one is listed in
    the `export.placeholders` array. The token parameter carries `<WHATS360_API_TOKEN>`, not a value.
 
 ## What deliberately stays
