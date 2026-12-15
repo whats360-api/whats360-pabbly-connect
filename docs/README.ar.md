@@ -3,8 +3,14 @@
 تطبيق على Pabbly Connect بيبعت رسايل واتساب من جهاز Whats360، وبيبدأ الوركفلو أول ما توصل رسالة واتساب جديدة على الجهاز ده.
 
 - صفحة التطبيق في بوابة Pabbly: <https://connect.pabbly.com/v2/dev/apps/IjU3NjUwNTZiMDYzNjA0MzM1MjZlIg_3D_3D_pc>
-- الحالة: **Live** — التريجر والأكشن بقوا Live في البيلدر. التطبيق لسه مش مدرج في سوق Pabbly، والتقديم للمراجعة العامة جاري.
+- الحالة: **Under Review** عند Pabbly، اتقدّم بتاريخ 15 ديسمبر 2026. التريجر والأكشن Live في البيلدر، والتطبيق لسه مش مدرج في سوق Pabbly.
 - توثيق الـAPI: <https://github.com/whats360-api/whats360-api-docs>
+
+## رابط المشاركة
+
+<https://connect.pabbly.com/v2/dev/app/share/D0cENgVSAWIHTVU_VR5Uc1hMAQVTCQM_Bh8HFQQLUioHSQJ5AkMPZV0RVHZSAQBhXhdXPQZaDDAAFFJWUAYGdVZMCA1TTFUIVWZRFAFeDCYPbQRzBU4BOwdWVWZVHVRuWFcBJlMeA14GCAc4BB9SFAdeAnkCTA8_XR1UPFIdACpeF1dmBk0MNgAAUm5QGgZoVl0IbVNBVQhVZlEUAV4MJg9t>
+
+الصلاحية: **Entire App + User** — اللي معاه الرابط يقدر يضيف التطبيق في الوركفلو بتاعه ويستخدمه، ومش يقدر يعدّل التطبيق من خلاله. الرابط شغال دلوقتي، قبل ما Pabbly توافق على النشر العام، فالتطبيق يفضل متاح حتى لو المراجعة ما انتهتش بإدراج. نفس الرابط والصلاحية مكتوبين بالتفصيل في [`share-link.md`](share-link.md).
 
 الملخص ده بيوصف نفس الكيان الشغال على الرابط فوق. مفيش نسخة تانية من التطبيق.
 
@@ -16,6 +22,18 @@
    - الأكشن، Send WhatsApp Message — [عربي](ar/action-send-whatsapp-message.md) · [English](en/action-send-whatsapp-message.md)
    - المصادقة والاتصال — [عربي](ar/authentication-connection.md) · [English](en/authentication-connection.md)
 3. تصدير تعريف التطبيق: [`export/whats360-order-alerts.pabbly-app.json`](../export/whats360-order-alerts.pabbly-app.json)، وفحص النضافة في [`export/SANITIZATION.md`](../export/SANITIZATION.md).
+
+4. دليل الـPDF العربي — [`docs/Whats360-Order-Alerts-Pabbly-Guide-AR.pdf`](Whats360-Order-Alerts-Pabbly-Guide-AR.pdf)، 18 صفحة بتغطي كل الشاشات وإعداداتها والتجارب.
+
+## الملفات / Downloads
+
+| الملف | اللينك المباشر |
+| --- | --- |
+| دليل PDF عربي، 18 صفحة | [جوه المستودع](Whats360-Order-Alerts-Pabbly-Guide-AR.pdf) · [تحميل مباشر raw](https://raw.githubusercontent.com/whats360-api/whats360-pabbly-connect/main/docs/Whats360-Order-Alerts-Pabbly-Guide-AR.pdf) |
+| تصدير تعريف التطبيق، JSON | [جوه المستودع](../export/whats360-order-alerts.pabbly-app.json) · [تحميل مباشر raw](https://raw.githubusercontent.com/whats360-api/whats360-pabbly-connect/main/export/whats360-order-alerts.pabbly-app.json) |
+| رابط المشاركة، Entire App + User | [مكتوب بالتفصيل في docs/share-link.md](share-link.md) · <https://connect.pabbly.com/v2/dev/app/share/D0cENgVSAWIHTVU_VR5Uc1hMAQVTCQM_Bh8HFQQLUioHSQJ5AkMPZV0RVHZSAQBhXhdXPQZaDDAAFFJWUAYGdVZMCA1TTFUIVWZRFAFeDCYPbQRzBU4BOwdWVWZVHVRuWFcBJlMeA14GCAc4BB9SFAdeAnkCTA8_XR1UPFIdACpeF1dmBk0MNgAAUm5QGgZoVl0IbVNBVQhVZlEUAV4MJg9t> |
+
+الروابط المباشرة (raw) بترجّع الملف نفسه بايت ببايت، فتنفع تتبعت لأي حد محتاج الملف من غير ما يفتح جيت هب.
 
 ## المصادقة
 
