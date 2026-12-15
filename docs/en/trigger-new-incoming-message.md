@@ -20,6 +20,8 @@ Starts the workflow whenever a new WhatsApp message arrives on a Whats360 device
 | Response type | `Simple (Default)` |
 | Description | Triggers when a new WhatsApp message is received on your Whats360 device. |
 | Documentation link on the trigger | <https://github.com/whats360-api/whats360-webhooks> |
+| Status | `Live` |
+| Important Help Text | The webhook URL is unique to this workflow. If you change it in Whats360, this trigger stops receiving events. Whats360 sends these fields: phone, sender_name, message, message_id, chat_jid, timestamp, media_url, instance_id. |
 
 ## Setup steps the user sees
 
