@@ -29,16 +29,22 @@
     "status": "live",
     "visibility": "private",
     "marketplace_listing": false,
-    "review_submission": "in_progress",
+    "review_submission": "submitted",
+    "review_status": "Under Review",
+    "review_submitted_at": "2026-12-15",
     "app_type": "3rd Party App",
-    "category": ["Communication"],
-    "sub_category": ["Notifications"],
+    "category": [
+      "Communication"
+    ],
+    "sub_category": [
+      "Notifications"
+    ],
     "logo": {
       "format": "svg",
       "max_bytes": 25600,
       "source": "uploaded in the Pabbly app builder"
     },
-    "description": "Whats360 Order Alerts connects your Whats360 WhatsApp account to Pabbly Connect. Send WhatsApp order alerts and notifications from your own Whats360 device, and start automations when a new WhatsApp message arrives on your Whats360 number.",
+    "description": "Whats360 Order Alerts connects your Whats360 WhatsApp account to Pabbly Connect. It sends WhatsApp order alerts and text messages from your own Whats360 device, and it starts an automation when a new WhatsApp message arrives on your Whats360 number.",
     "auth": {
       "type": "Parameters",
       "parameters": [
@@ -48,10 +54,11 @@
           "value": "<WHATS360_API_TOKEN>",
           "required": true,
           "hidden": false,
-          "help_text": "Enter your Whats360 API token. Open your Whats360 dashboard, go to Developers (API) and copy the token.",
-          "stored_by": "pabbly-connection"
+          "stored_by": "pabbly-connection",
+          "description": "Enter your Whats360 API token. Open your Whats360 dashboard, go to Developers (API) and copy the token."
         }
-      ]
+      ],
+      "help_text": "Enter your Whats360 API token and your device ID. Find both in your Whats360 dashboard under Developers (API) at https://whats360.live/user"
     },
     "trigger": {
       "name": "New Incoming Message",
@@ -85,38 +92,44 @@
         "timestamp": "<TIMESTAMP>",
         "media_url": "<MEDIA_URL>",
         "instance_id": "<DEVICE_INSTANCE_ID>"
-      }
+      },
+      "status": "Live",
+      "important_help_text": "The webhook URL is unique to this workflow. If you change it in Whats360, this trigger stops receiving events. Whats360 sends these fields: phone, sender_name, message, message_id, chat_jid, timestamp, media_url, instance_id."
     },
     "action": {
       "name": "Send WhatsApp Message",
       "method": "GET",
       "endpoint": "https://whats360.live/api/v1/send-text",
-      "response_type": "Simple",
+      "response_type": "Simple (Default)",
       "parameters": [
         {
           "key": "instance_id",
           "label": "Device ID",
           "required": true,
-          "help_text": "The Whats360 device that sends the message.",
-          "sample_value": "<DEVICE_INSTANCE_ID>"
+          "sample_value": "<DEVICE_INSTANCE_ID>",
+          "description": "The Whats360 device that sends the message."
         },
         {
           "key": "jid",
           "label": "Recipient (Phone Number or WhatsApp JID)",
           "required": true,
-          "help_text": "Accepts a phone number or a WhatsApp JID.",
-          "sample_value": "<WHATSAPP_JID>"
+          "sample_value": "<WHATSAPP_JID>",
+          "description": "Accepts a phone number or a WhatsApp JID."
         },
         {
           "key": "msg",
           "label": "Message",
           "required": true,
-          "help_text": "The message text. Example mapping: Order {{order_number}} is confirmed.",
-          "sample_value": "<MESSAGE_TEXT>"
+          "sample_value": "<MESSAGE_TEXT>",
+          "description": "The message text. Example mapping: Order {{order_number}} is confirmed."
         }
       ],
       "auth_injection": "token added by Pabbly from the connection; not a visible action parameter",
-      "endpoint_source": "https://github.com/whats360-api/whats360-api-docs (api-reference.md)"
+      "endpoint_source": "https://github.com/whats360-api/whats360-api-docs (api-reference.md)",
+      "status": "Live",
+      "description": "Sends one WhatsApp text message from your Whats360 device to one chat",
+      "documentation_url": "https://github.com/whats360-api/whats360-api-docs",
+      "important_help_text": "Sends one message per run, to one recipient. Use Whats360 campaigns for bulk sending. The recipient accepts a phone number with country code or a full WhatsApp JID"
     },
     "links": {
       "app_page_template": "https://connect.pabbly.com/v2/dev/apps/<PABBLY_APP_ID>_pc",
@@ -144,8 +157,9 @@
         "Vault entry \"Whats360 API token (whats360user)\"",
         "Vault entry \"Pabbly Connect - Whats360\" (the account login; its label in the Vault carries the account email)",
         "Vault entry \"Whats360 - حساب مراجعة Pabbly\"",
-        "Deployment log (private File) holds the private share link"
+        "The share link is published in this repository at docs/share-link.md by the owner's decision; this export still keeps it as <PABBLY_SHARE_LINK>"
       ]
-    }
+    },
+    "important_help_text": "Sends one WhatsApp message per run, to one recipient. For bulk messaging, use Whats360 campaigns"
   }
 }
