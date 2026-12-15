@@ -16,7 +16,8 @@
 | الـLabel | `Token` |
 | مطلوب | أيوه |
 | مخفي | لأ (القيمة ظاهرة وقت الكتابة) |
-| نص المساعدة | Enter your Whats360 API token. Open your Whats360 dashboard, go to Developers (API) and copy the token. |
+| وصف البارامتر | Enter your Whats360 API token. Open your Whats360 dashboard, go to Developers (API) and copy the token. |
+| نص المساعدة (Help Text) اللي بيظهر مع شاشة الاتصال | Enter your Whats360 API token and your device ID. Find both in your Whats360 dashboard under Developers (API) at https://whats360.live/user |
 
 Pabbly بيحفظ التوكن على الاتصال وبيبعته مع كل طلب أكشن. القيمة عمرها ما بتكون في المستودع ده
 ولا في ملف تصدير تعريف التطبيق.
