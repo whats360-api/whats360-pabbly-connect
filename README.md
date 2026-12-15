@@ -4,10 +4,19 @@ A Pabbly Connect app that sends WhatsApp messages from a Whats360 device, and st
 whenever a new WhatsApp message arrives on that device.
 
 - Live app on Pabbly Connect: <https://connect.pabbly.com/v2/dev/apps/IjU3NjUwNTZiMDYzNjA0MzM1MjZlIg_3D_3D_pc>
-- Status: **Live**. The trigger and the action are Live in the app builder. The app is not listed in
-  the Pabbly marketplace yet; submission for public review is in progress.
+- Status: **Under Review** with Pabbly, submitted on 15 December 2026. The trigger and the action are
+  Live in the app builder; the app is not listed in the marketplace yet.
 - Whats360 API reference: <https://github.com/whats360-api/whats360-api-docs>
 - Whats360 webhooks reference: <https://github.com/whats360-api/whats360-webhooks>
+
+## Share link
+
+<https://connect.pabbly.com/v2/dev/app/share/D0cENgVSAWIHTVU_VR5Uc1hMAQVTCQM_Bh8HFQQLUioHSQJ5AkMPZV0RVHZSAQBhXhdXPQZaDDAAFFJWUAYGdVZMCA1TTFUIVWZRFAFeDCYPbQRzBU4BOwdWVWZVHVRuWFcBJlMeA14GCAc4BB9SFAdeAnkCTA8_XR1UPFIdACpeF1dmBk0MNgAAUm5QGgZoVl0IbVNBVQhVZlEUAV4MJg9t>
+
+Permission: **Entire App + User**. Anyone who has this link can add the app to their own workflow
+and use it; nobody can edit the app through it. It works now, before Pabbly approves the public
+listing, so the app stays reachable even if the review does not end in a listing. The same link, with
+its permission written out, is in [`docs/share-link.md`](docs/share-link.md).
 
 Everything in this repository describes that one live app. There is no second copy of it and no
 separate version: if a page here and the app builder disagree, the app builder is right.
@@ -25,8 +34,21 @@ separate version: if a page here and the app builder disagree, the app builder i
    a machine-readable copy of the same definition with every instance value replaced by a
    placeholder. What was checked before it was committed is in
    [`export/SANITIZATION.md`](export/SANITIZATION.md).
+4. **The Arabic PDF guide** — [`docs/Whats360-Order-Alerts-Pabbly-Guide-AR.pdf`](docs/Whats360-Order-Alerts-Pabbly-Guide-AR.pdf),
+   18 pages covering every screen, its settings and the tests.
 
 The Arabic summary of the integration is still in [`docs/README.ar.md`](docs/README.ar.md).
+
+## Downloads
+
+| File | Direct link |
+| --- | --- |
+| Arabic PDF guide, 18 pages | [In the repository](docs/Whats360-Order-Alerts-Pabbly-Guide-AR.pdf) · [raw download](https://raw.githubusercontent.com/whats360-api/whats360-pabbly-connect/main/docs/Whats360-Order-Alerts-Pabbly-Guide-AR.pdf) |
+| App definition export, JSON | [In the repository](export/whats360-order-alerts.pabbly-app.json) · [raw download](https://raw.githubusercontent.com/whats360-api/whats360-pabbly-connect/main/export/whats360-order-alerts.pabbly-app.json) |
+| Share link, Entire App + User | [Written out in docs/share-link.md](docs/share-link.md) · <https://connect.pabbly.com/v2/dev/app/share/D0cENgVSAWIHTVU_VR5Uc1hMAQVTCQM_Bh8HFQQLUioHSQJ5AkMPZV0RVHZSAQBhXhdXPQZaDDAAFFJWUAYGdVZMCA1TTFUIVWZRFAFeDCYPbQRzBU4BOwdWVWZVHVRuWFcBJlMeA14GCAc4BB9SFAdeAnkCTA8_XR1UPFIdACpeF1dmBk0MNgAAUm5QGgZoVl0IbVNBVQhVZlEUAV4MJg9t> |
+
+The raw links serve the file bytes directly, so they can be handed to anyone who needs the file
+without opening GitHub.
 
 ## What the app does
 
