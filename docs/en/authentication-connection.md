@@ -16,7 +16,8 @@ with the app builder, the app builder is right.
 | Label | `Token` |
 | Required | Yes |
 | Hidden | No (the value is visible while it is typed) |
-| Help text | Enter your Whats360 API token. Open your Whats360 dashboard, go to Developers (API) and copy the token. |
+| Parameter description | Enter your Whats360 API token. Open your Whats360 dashboard, go to Developers (API) and copy the token. |
+| Help Text (shown with the connection screen) | Enter your Whats360 API token and your device ID. Find both in your Whats360 dashboard under Developers (API) at https://whats360.live/user |
 
 Pabbly stores the token on the connection and sends it with every action request. The value is
 never part of this repository and is never shown in the app definition export.
